@@ -3,6 +3,8 @@ package com.shanclock.shanclock
 import android.content.Context
 import android.hardware.*
 import android.os.BatteryManager
+import android.os.Build
+import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
@@ -17,8 +19,14 @@ class MainActivity : FlutterActivity() {
         "magnetometer" to Sensor.TYPE_MAGNETIC_FIELD,
     )
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= 27) setShowWhenLocked(true)
+    }
+
     override fun configureFlutterEngine(engine: FlutterEngine) {
         super.configureFlutterEngine(engine)
+        FaceWatcher(this).attach(engine.dartExecutor.binaryMessenger)
         val manager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         val messenger = engine.dartExecutor.binaryMessenger
 
